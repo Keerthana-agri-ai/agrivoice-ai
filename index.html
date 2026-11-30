@@ -2,3 +2,120 @@
 <p>Nice to meet you.</p>
 <hr>
 <p>Have a nice day.</p>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AgriVoice AI</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #eef7e9;
+  text-align: center;
+  padding: 20px;
+}
+.container {
+  max-width: 600px;
+  margin: 30px auto;
+  background: white;
+  padding: 25px;
+  border-radius: 15px;
+}
+h1 { color: #247a32; }
+button {
+  background: #24833a;
+  color: white;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 8px;
+  margin: 8px;
+  cursor: pointer;
+}
+input, select {
+  padding: 12px;
+  width: 85%;
+  margin: 10px;
+}
+#answer {
+  background: #edf7ed;
+  padding: 15px;
+  border-radius: 8px;
+  margin-top: 15px;
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>🌱 AgriVoice AI</h1>
+  <h3>Your Smart Farming Assistant</h3>
+  <p>Ask your farming questions in your language.</p>
+
+  <select id="language">
+    <option value="en-IN">English</option>
+    <option value="te-IN">Telugu</option>
+    <option value="hi-IN">Hindi</option>
+  </select>
+
+  <br>
+
+  <input id="question"
+    placeholder="Ask your farming question..." />
+
+  <br>
+
+  <button onclick="askQuestion()">Ask AI</button>
+  <button onclick="startVoice()">🎤 Speak</button>
+
+  <div id="answer">
+    Your answer will appear here.
+  </div>
+</div>
+
+<script>
+function askQuestion() {
+  let q = document.getElementById("question").value.toLowerCase();
+  let answer = "";
+
+  if (q.includes("rice") || q.includes("paddy")) {
+    answer = "Rice needs sufficient water, proper nutrients and regular pest monitoring.";
+  } else if (q.includes("pest") || q.includes("insect")) {
+    answer = "Identify the pest first. Check the affected leaves and consult your local agricultural expert before using pesticides.";
+  } else if (q.includes("soil")) {
+    answer = "Test your soil to understand its nutrient levels and pH before selecting fertilizers.";
+  } else if (q.includes("weather") || q.includes("rain")) {
+    answer = "Check your local weather forecast before irrigation, spraying or harvesting.";
+  } else {
+    answer = "Please provide more details about your crop, soil or farming problem.";
+  }
+
+  document.getElementById("answer").innerText = answer;
+
+  if ("speechSynthesis" in window) {
+    let speech = new SpeechSynthesisUtterance(answer);
+    speech.lang = document.getElementById("language").value;
+    speechSynthesis.speak(speech);
+  }
+}
+
+function startVoice() {
+  const SpeechRecognition =
+    window.SpeechRecognition || window.webkitSpeechRecognition;
+
+  if (!SpeechRecognition) {
+    alert("Voice recognition is not supported in this browser. Try Chrome.");
+    return;
+  }
+
+  let recognition = new SpeechRecognition();
+  recognition.lang = document.getElementById("language").value;
+  recognition.start();
+
+  recognition.onresult = function(event) {
+    document.getElementById("question").value =
+      event.results[0][0].transcript;
+  };
+}
+</script>
+</body>
+</html>
